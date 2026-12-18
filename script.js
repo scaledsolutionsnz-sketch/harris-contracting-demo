@@ -112,15 +112,6 @@ document.getElementById('lightbox-close').addEventListener('click', closeBox);
 lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeBox(); });
 addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
 
-/* gmail compose buttons (address assembled in JS so Cloudflare cannot rewrite it) */
-document.querySelectorAll('a[data-gmail]').forEach(function (a) {
-  var to = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
-  var su = a.getAttribute('data-su') || '';
-  var body = a.getAttribute('data-body') || '';
-  a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + su + '&body=' + body;
-  a.target = '_blank';
-  a.rel = 'noopener';
-});
 
 /* year */
 document.querySelectorAll('[data-year]').forEach(function (el) {
