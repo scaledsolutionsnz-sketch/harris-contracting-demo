@@ -58,67 +58,15 @@ footer{position:relative;z-index:5;text-align:center;padding:1.6rem 1rem 2rem;fo
 <main>
   <div class="card">
     <h1>How did we do?</h1>
-    <p class="sub">Pick a rating for the work we did on your place. It takes about ten seconds.</p>
+    <p class="sub">We'd love to hear how the job went. Our Google profile is coming soon, so for now just send us a quick email.</p>
 
-    <div class="stars" id="stars" role="group" aria-label="Star rating">
-      <button class="star" data-v="1" aria-label="1 star">&#9733;</button>
-      <button class="star" data-v="2" aria-label="2 stars">&#9733;</button>
-      <button class="star" data-v="3" aria-label="3 stars">&#9733;</button>
-      <button class="star" data-v="4" aria-label="4 stars">&#9733;</button>
-      <button class="star" data-v="5" aria-label="5 stars">&#9733;</button>
-    </div>
-
-    <div class="label" id="label">Pick a rating above</div>
-
-    <button class="go" id="go" disabled>Continue</button>
-
-    <div class="or">or</div>
-    <a class="alt" href="private.html">Send private feedback instead</a>
+    <a class="go ready" href="mailto:andrew@harriscontracting.co.nz?subject=Feedback%20for%20Harris%20Contracting">Email us your feedback</a>
   </div>
 </main>
 
 <footer>&copy; <span id="yr">2026</span> Harris Contracting &middot; Tinwald, Ashburton</footer>
 
 <script>
-var GOOGLE_REVIEW_URL='index.html#reviews';
-
-var labels={
-  1:'Sorry to hear that. Tell us what went wrong.',
-  2:'Not good enough. We would like to hear more.',
-  3:'Thanks. Tell us what we could have done better.',
-  4:'Thanks. The Google profile is coming soon.',
-  5:'Thanks. The Google profile is coming soon.'
-};
-var stars=document.querySelectorAll('.star');
-var label=document.getElementById('label');
-var go=document.getElementById('go');
-var picked=0;
-
-stars.forEach(function(s){
-  s.addEventListener('mouseenter',function(){
-    var v=+s.dataset.v;
-    stars.forEach(function(x){x.classList.toggle('hov',+x.dataset.v<=v)});
-    label.textContent=labels[v];label.classList.add('on');
-  });
-  s.addEventListener('mouseleave',function(){
-    stars.forEach(function(x){x.classList.remove('hov')});
-    label.textContent=picked?labels[picked]:'Pick a rating above';
-    label.classList.toggle('on',!!picked);
-  });
-  s.addEventListener('click',function(){
-    picked=+s.dataset.v;
-    stars.forEach(function(x){x.classList.toggle('sel',+x.dataset.v<=picked)});
-    label.textContent=labels[picked];label.classList.add('on');
-    go.classList.add('ready');go.disabled=false;
-    go.textContent='Google profile coming soon';
-  });
-});
-
-go.addEventListener('click',function(){
-  if(!picked)return;
-  window.location.href=GOOGLE_REVIEW_URL;
-});
-
 document.getElementById('yr').textContent=(new Date()).getFullYear();
 </script>
 </body>
